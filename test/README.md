@@ -1,47 +1,13 @@
-# Sample testbench for a Tiny Tapeout project
+# Verification
 
-This is a sample testbench for a Tiny Tapeout project. It uses [cocotb](https://docs.cocotb.org/en/stable/) to drive the DUT and check the outputs.
-See below to get started or for more information, check the [website](https://tinytapeout.com/hdl/testing/).
+Use Icarus Verilog and install the dependencies in `requirements.txt`.
 
-## Setting up
+~~~sh
+python -m pip install -r test/requirements.txt
+make -C test
+python -m cocotb_tools.check_results test/results.xml
+~~~
 
-1. Edit [Makefile](Makefile) and modify `PROJECT_SOURCES` to point to your Verilog files.
-2. Edit [tb.v](tb.v) and replace `tt_um_example` with your module name.
+The integer reference model batches nine input pairs per convolution and groups four activations per maximum. The testbench checks both output selections and all output-enable and completion bits on every cycle, including idle cycles. The directed tests and fixed-seed stream cover all 128 pixel and weight codes, signed accumulation, ReLU at zero and below zero, each pooling winner position, reset, stalls, and continuous input. Results are in `test/results.xml` and the waveform is in `test/tb.fst`.
 
-## How to run
-
-To run the RTL simulation:
-
-```sh
-make -B
-```
-
-To run gatelevel simulation, first harden your project and copy `../runs/wokwi/results/final/verilog/gl/{your_module_name}.v` to `gate_level_netlist.v`.
-
-Then run:
-
-```sh
-make -B GATES=yes
-```
-
-If you wish to save the waveform in VCD format instead of FST format, edit tb.v to use `$dumpfile("tb.vcd");` and then run:
-
-```sh
-make -B FST=
-```
-
-This will generate `tb.vcd` instead of `tb.fst`.
-
-## How to view the waveform file
-
-Using GTKWave
-
-```sh
-gtkwave tb.fst tb.gtkw
-```
-
-Using Surfer
-
-```sh
-surfer tb.fst
-```
+The Tiny Tapeout gate-level job runs the same tests against the powered, routed netlist.

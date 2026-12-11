@@ -1,42 +1,21 @@
-![](../../workflows/gds/badge.svg) ![](../../workflows/docs/badge.svg) ![](../../workflows/test/badge.svg) ![](../../workflows/fpga/badge.svg)
+# Basic CNN Hardware Accelerator for TTGF26g
 
-# Tiny Tapeout Verilog Project Template
+This GF180 design streams a 3 × 3 convolution through one signed multiply-accumulate datapath, applies ReLU and performs a 2 × 2 max pool. A valid pixel and weight pair can be accepted on every rising clock edge. The core uses one Tiny Tapeout tile and retains the most recent convolution and pooling results for selection on the pins.
 
-- [Read the documentation for project](docs/info.md)
+[Architecture, pin assignments and demo-board instructions](docs/info.md) · [Implementation metrics and reports](docs/implementation.md)
 
-## What is Tiny Tapeout?
+## Verify locally
 
-Tiny Tapeout is an educational project that aims to make it easier and cheaper than ever to get your digital and analog designs manufactured on a real chip.
+~~~sh
+python -m pip install -r test/requirements.txt
+make -C test
+python -m cocotb_tools.check_results test/results.xml
+~~~
 
-To learn more and get started, visit https://tinytapeout.com.
+Use Icarus Verilog. The tests compare the output data, result selection and completion flags against the Python integer reference model. [Testbench and waveform details](test/README.md)
 
-## Set up your Verilog project
+## Build
 
-1. Add your Verilog files to the `src` folder.
-2. Edit the [info.yaml](info.yaml) and update information about your project, paying special attention to the `source_files` and `top_module` properties. If you are upgrading an existing Tiny Tapeout project, check out our [online info.yaml migration tool](https://tinytapeout.github.io/tt-yaml-upgrade-tool/).
-3. Edit [docs/info.md](docs/info.md) and add a description of your project.
-4. Adapt the testbench to your design. See [test/README.md](test/README.md) for more information.
+The project uses the official GF180 Verilog template and the `ttgf26g` action tag with the `gf180mcuD` PDK. The flow targets a 50 ns clock period. Pushing to GitHub runs RTL tests, datasheet generation, synthesis, placement, routing, timing, physical precheck and gate-level tests. The GDS workflow archives the build and deploys the layout viewer.
 
-The GitHub action will automatically build the ASIC files using [LibreLane](https://www.zerotoasiccourse.com/terminology/librelane/).
-
-## Enable GitHub actions to build the results page
-
-- [Enabling GitHub Pages](https://tinytapeout.com/faq/#my-github-action-is-failing-on-the-pages-part)
-
-## Resources
-
-- [FAQ](https://tinytapeout.com/faq/)
-- [Digital design lessons](https://tinytapeout.com/digital_design/)
-- [Learn how semiconductors work](https://tinytapeout.com/siliwiz/)
-- [Join the community](https://tinytapeout.com/discord)
-- [Build your design locally](https://www.tinytapeout.com/guides/local-hardening/)
-
-## What next?
-
-- [Submit your design to the next shuttle](https://app.tinytapeout.com/).
-- Edit [this README](README.md) and explain your design, how it works, and how to test it.
-- Share your project on your social network of choice:
-  - LinkedIn [#tinytapeout](https://www.linkedin.com/search/results/content/?keywords=%23tinytapeout) [@TinyTapeout](https://www.linkedin.com/company/100708654/)
-  - Mastodon [#tinytapeout](https://chaos.social/tags/tinytapeout) [@matthewvenn](https://chaos.social/@matthewvenn)
-  - X (formerly Twitter) [#tinytapeout](https://twitter.com/hashtag/tinytapeout) [@tinytapeout](https://twitter.com/tinytapeout)
-  - Bluesky [@tinytapeout.com](https://bsky.app/profile/tinytapeout.com)
+[Official GF180 template](https://github.com/TinyTapeout/ttgf-verilog-template) · [TTGF26g workflow](https://github.com/TinyTapeout/tt-gds-action/tree/ttgf26g) · [Actions](https://github.com/SongCY96/ttgf26g-basic-cnn/actions)
